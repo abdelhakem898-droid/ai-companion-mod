@@ -1,0 +1,52 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/djelloul/ai-companion-mod/issues"
+[[mods]]
+modId="aicompanion"
+version="1.0.0"
+displayName="AI Companion"
+authors="Djelloul"
+description='''
+Adds an AI-controlled companion that follows you, fights with Epic Fight/Punchy mechanics,
+farms, mines, builds, and responds to commands.
+'''
+logoFile="logo.png"
+credits="Thanks to Epic Fight and Punchy mod authors for API references"
+displayURL="https://github.com/djelloul/ai-companion-mod"
+
+[[dependencies.aicompanion]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.aicompanion]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1]"
+ordering="NONE"
+side="BOTH"
+
+# Optional dependencies for compatibility
+[[dependencies.aicompanion]]
+modId="epicfight"
+mandatory=false
+versionRange="[18.0.0,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.aicompanion]]
+modId="punchy"
+mandatory=false
+versionRange="[3.2,)"
+ordering="AFTER"
+side="BOTH"
+
+[[dependencies.aicompanion]]
+modId="curios"
+mandatory=false
+versionRange="[5.0,)"
+ordering="AFTER"
+side="BOTH"

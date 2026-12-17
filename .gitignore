@@ -1,0 +1,37 @@
+# Gradle
+.gradle/
+build/
+out/
+*.jar
+!build/libs/*.jar
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+*.launch
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Minecraft run directory
+run/
+logs/
+
+# Generated
+src/generated/
+
+# Local config
+local.properties
+gradle.properties.local
+
+# Cache
+*.cache

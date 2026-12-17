@@ -1,0 +1,103 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url 'https://maven.minecraftforge.net' }
+        maven { url 'https://maven.parchmentmc.org' }
+        maven { url 'https://jitpack.io' }
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '6.0.54'
+        classpath group: 'org.spongepowered', name: 'mixingradle', version: '0.7.38'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+apply plugin: 'org.spongepowered.mixin'
+
+group = 'com.djelloul.aicompanion'
+version = '1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'parchment', version: '2023.12.19-1.20.1'
+    runs {
+        client {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                aicompanion {
+                    source sourceSets.main
+                }
+            }
+        }
+        server {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            mods {
+                aicompanion {
+                    source sourceSets.main
+                }
+            }
+        }
+        data {
+            workingDirectory project.file('run')
+            property 'forge.logging.markers', 'REGISTRIES'
+            property 'forge.logging.console.level', 'debug'
+            args '--mod', 'aicompanion', '--all', '--output', project.file('src/generated/resources/').absolutePath
+            mods {
+                aicompanion {
+                    source sourceSets.main
+                }
+            }
+        }
+    }
+
+    // Mixin configuration
+    // mixin {
+    //     configs = ["mixins.aicompanion.json"]
+    // }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+
+    // Mixin
+    implementation fg.deobf('org.spongepowered:mixin:0.8.5')
+
+    // Epic Fight compatibility (optional dependency - using reflection)
+    // compileOnly fg.deobf("curse.maven:epic-fight:1.20.1-18.4.0")
+
+    // Punchy compatibility (optional dependency - using reflection)
+    // compileOnly fg.deobf("curse.maven:punchy:1.20.1-3.2c")
+}
+
+jar {
+    manifest {
+        attributes([
+            'Specification-Title': 'AI Companion Mod',
+            'Specification-Version': '1.0.0',
+            'Implementation-Title': project.name,
+            'Implementation-Version': project.version,
+            'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+            'MixinConfigs': 'mixins.aicompanion.json'
+        ])
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url 'https://maven.minecraftforge.net' }
+    maven { url 'https://maven.parchmentmc.org' }
+    maven { url 'https://jitpack.io' }
+}
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+tasks.named('jar') {
+    finalizedBy 'reobfJar'
+}
